@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我cs你个小s货_CS小物玩家社区_趣味互动小物分享</title>
+<meta name="description" content="我cs你个小s货”是趣味互动小物品牌，提供解压玩具、桌面摆件、互动礼盒与玩具测评，支持创意定制与玩家社区分享。">
+<meta name="keywords" content="我cs你个小s货,CS小物,解压玩具,趣味互动小物,桌面摆件,互动礼盒">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="我cs你个小s货_CS小物玩家社区_趣味互动小物分享">
+<meta property="og:description" content="趣味互动小物品牌，专注解压玩具、桌面摆件、互动礼盒与玩家测评，支持创意定制。">
+<meta property="og:type" content="website">
+<meta property="theme-color" content="#1f3a5f">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+  :root{
+    --brand:#1f3a5f;
+    --brand-2:#2f6f8f;
+    --accent:#e07a5f;
+    --accent-2:#f2c14e;
+    --ink:#17202a;
+    --muted:#5b6770;
+    --line:#dde3e8;
+    --bg:#f4f7fa;
+    --card:#ffffff;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(23,32,42,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:clamp(15px,1.05vw,17px);
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer}
+  .wrap{width:min(1180px,92vw);margin-inline:auto}
+  .skip{position:absolute;left:-9999px;top:0;background:#fff;padding:.6rem 1rem;z-index:999}
+  .skip:focus{left:1rem;top:1rem}
+
+  /* Header */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+  .logo{
+    font-weight:800;font-size:clamp(1.05rem,2.2vw,1.35rem);
+    letter-spacing:.5px;color:var(--brand);
+    display:flex;align-items:center;gap:.55rem;flex:0 0 auto;
+  }
+  .logo .dot{
+    width:1.35rem;height:1.35rem;border-radius:50%;
+    background:conic-gradient(from 210deg,var(--brand),var(--brand-2),var(--accent),var(--accent-2),var(--brand));
+    box-shadow:0 0 0 3px rgba(47,111,143,.15);
+  }
+  nav.main{margin-left:auto}
+  nav.main ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0}
+  nav.main a{
+    display:inline-block;padding:.45rem .8rem;border-radius:999px;
+    color:var(--muted);font-size:.94rem;transition:.2s;
+  }
+  nav.main a:hover,nav.main a:focus-visible{background:rgba(47,111,143,.1);color:var(--brand);outline:none}
+  nav.main a.active{background:var(--brand);color:#fff}
+  .nav-toggle{
+    display:none;margin-left:auto;background:#fff;border:1px solid var(--line);
+    border-radius:10px;padding:.4rem .7rem;color:var(--brand);font-size:1.1rem;
+  }
+
+  /* Hero */
+  .hero{
+    position:relative;overflow:hidden;color:#fff;
+    background:linear-gradient(120deg,#16293f 0%,#1f3a5f 45%,#2f6f8f 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 82% 18%,rgba(242,193,78,.35),transparent 42%),
+               radial-gradient(circle at 12% 88%,rgba(224,122,95,.32),transparent 46%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    position:relative;z-index:1;
+    display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center;
+    padding:clamp(2.4rem,6vw,4.6rem) 0;
+  }
+  .hero h1{font-size:clamp(1.75rem,4.4vw,3rem);line-height:1.25;margin:0 0 .9rem;font-weight:800}
+  .hero h1 span{color:var(--accent-2)}
+  .hero p.lead{font-size:clamp(1rem,1.6vw,1.15rem);color:rgba(255,255,255,.88);max-width:46ch;margin:0 0 1.4rem}
+  .pill-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}
+  .pill{
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+    border-radius:999px;padding:.25rem .8rem;font-size:.85rem;color:#f4f7fa;
+  }
+  .btn{
+    display:inline-block;padding:.7rem 1.4rem;border-radius:999px;font-weight:600;
+    transition:.22s;border:1px solid transparent;
+  }
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(224,122,95,.35)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(224,122,95,.45)}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+  .hero-figure{
+    border-radius:calc(var(--radius) + 6px);overflow:hidden;
+    border:1px solid rgba(255,255,255,.22);box-shadow:0 20px 50px rgba(0,0,0,.35);
+  }
+  .hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+
+  /* Sections */
+  section{padding:clamp(2.4rem,5vw,4rem) 0}
+  .sec-head{max-width:62ch;margin-bottom:1.8rem}
+  .kicker{
+    display:inline-block;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--brand-2);background:rgba(47,111,143,.1);
+    padding:.2rem .7rem;border-radius:999px;margin-bottom:.7rem;font-weight:700;
+  }
+  h2{font-size:clamp(1.35rem,2.6vw,2rem);line-height:1.3;margin:0 0 .6rem;color:var(--brand)}
+  h3{font-size:1.08rem;margin:0 0 .5rem;color:var(--ink)}
+  .sec-head p{color:var(--muted);margin:0}
+
+  /* Cards grid */
+  .grid{display:grid;gap:1.2rem}
+  .grid.cols-3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+  .grid.cols-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);transition:.25s;display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(23,32,42,.14);border-color:#c7d5e0}
+  .card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+  .card-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+  .card-body p{margin:0;color:var(--muted);font-size:.93rem}
+  .tag{
+    display:inline-block;font-size:.76rem;color:var(--brand);
+    background:rgba(31,58,95,.08);border-radius:6px;padding:.1rem .5rem;font-weight:600;
+  }
+  .meta-row{display:flex;align-items:center;gap:.6rem;margin-top:auto;padding-top:.7rem;flex-wrap:wrap}
+  .like-btn,.fav-btn,.copy-btn,.share-btn{
+    display:inline-flex;align-items:center;gap:.35rem;
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:.28rem .75rem;font-size:.82rem;color:var(--muted);transition:.2s;
+  }
+  .like-btn:hover,.fav-btn:hover,.copy-btn:hover,.share-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+  .like-btn.on{background:#fdece6;border-color:var(--accent);color:#b3502f}
+  .fav-btn.on{background:#fff7e0;border-color:var(--accent-2);color:#8a6412}
+  .price{font-weight:700;color:var(--accent);font-size:1rem}
+
+  /* Filter */
+  .toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
+  .chip{
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:.35rem .9rem;font-size:.88rem;color:var(--muted);transition:.2s;
+  }
+  .chip:hover{border-color:var(--brand-2);color:var(--brand)}
+  .chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+  .search-box{display:flex;gap:.4rem;margin-left:auto}
+  .search-box input{
+    border:1px solid var(--line);border-radius:999px;padding:.4rem .9rem;
+    font-size:.9rem;min-width:min(100%,200px);background:#fff;color:var(--ink);
+  }
+  .search-box input:focus{outline:2px solid rgba(47,111,143,.35);border-color:var(--brand-2)}
+  .empty{color:var(--muted);padding:1.5rem;text-align:center;border:1px dashed var(--line);border-radius:var(--radius);grid-column:1/-1}
+
+  /* Feature split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+  .split img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover}
+  .split .txt p{color:var(--muted)}
+  .check{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.5rem}
+  .check li{padding-left:1.4rem;position:relative;color:var(--ink)}
+  .check li::before{
+    content:"✓";position:absolute;left:0;top:0;color:var(--brand-2);font-weight:700;
+  }
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1.1rem;counter-reset:s}
+  .step{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.2rem;position:relative;box-shadow:var(--shadow);
+  }
+  .step::before{
+    counter-increment:s;content:counter(s,decimal-leading-zero);
+    font-weight:800;font-size:1.5rem;color:var(--brand-2);opacity:.55;display:block;margin-bottom:.3rem;
+  }
+  .step p{color:var(--muted);margin:.3rem 0 0;font-size:.93rem}
+
+  /* FAQ */
+  .faq{display:grid;gap:.7rem}
+  details{
+    background:#fff;border:1px solid var(--line);border-radius:12px;padding:.85rem 1.1rem;
+  }
+  details[open]{border-color:var(--brand-2);box-shadow:var(--shadow)}
+  summary{
+    cursor:pointer;font-weight:700;color:var(--brand);list-style:none;
+    display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"＋";color:var(--brand-2);font-weight:700}
+  details[open] summary::after{content:"－"}
+  details p{color:var(--muted);margin:.7rem 0 0;font-size:.93rem}
+
+  /* Reviews */
+  .review{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.1rem 1.2rem;box-shadow:var(--shadow);
+  }
+  .review p{margin:.4rem 0 0;color:var(--muted);font-size:.94rem}
+  .review .who{font-weight:700;color:var(--brand);font-size:.95rem}
+  .stars{color:var(--accent-2);font-size:.9rem;letter-spacing:1px}
+
+  /* CTA band */
+  .cta-band{
+    background:linear-gradient(115deg,#1f3a5f,#2f6f8f 70%,#3b829f);
+    color:#fff;border-radius:calc(var(--radius) + 8px);
+    padding:clamp(1.8rem,4vw,2.8rem);display:grid;gap:1rem;place-items:start;
+    box-shadow:0 18px 40px rgba(31,58,95,.28);
+  }
+  .cta-band h2{color:#fff;margin:0}
+  .cta-band p{margin:0;color:rgba(255,255,255,.88);max-width:56ch}
+
+  /* Footer */
+  footer.site{
+    background:#132238;color:#c8d4de;padding:2.6rem 0 1.4rem;margin-top:1rem;
+  }
+  footer.site a{color:#c8d4de}
+  footer.site a:hover{color:#fff;text-decoration:underline}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+  .foot-grid h3{color:#fff;font-size:1rem;margin-bottom:.6rem}
+  .foot-grid ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;font-size:.9rem}
+  .foot-note{
+    border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;
+    font-size:.82rem;color:#93a6b6;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;
+  }
+
+  /* Toast & modal */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+    background:#17202a;color:#fff;padding:.6rem 1.1rem;border-radius:999px;
+    font-size:.88rem;opacity:0;pointer-events:none;transition:.28s;z-index:200;
+    box-shadow:0 10px 26px rgba(0,0,0,.3);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .modal-backdrop{
+    position:fixed;inset:0;background:rgba(19,34,56,.6);z-index:180;
+    display:none;place-items:center;padding:1rem;
+  }
+  .modal-backdrop.show{display:grid}
+  .modal{
+    background:#fff;border-radius:var(--radius);max-width:520px;width:100%;
+    padding:1.4rem 1.5rem;box-shadow:0 24px 60px rgba(0,0,0,.3);position:relative;
+  }
+  .modal h3{margin-top:0}
+  .modal p{color:var(--muted);font-size:.93rem}
+  .modal-close{
+    position:absolute;right:.7rem;top:.6rem;background:none;border:none;
+    font-size:1.3rem;color:var(--muted);line-height:1;
+  }
+  .back-top{
+    position:fixed;right:18px;bottom:18px;z-index:120;
+    width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+    background:#fff;color:var(--brand);font-size:1.1rem;box-shadow:var(--shadow);
+    opacity:0;pointer-events:none;transition:.25s;
+  }
+  .back-top.show{opacity:1;pointer-events:auto}
+
+  /* Responsive */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+    .hero-figure{order:-1}
+    .split{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:768px){
+    .bar{flex-wrap:wrap}
+    .nav-toggle{display:block}
+    nav.main{flex-basis:100%;margin-left:0;display:none}
+    nav.main.open{display:block}
+    nav.main ul{flex-direction:column;gap:.2rem;padding:.4rem 0 .6rem}
+    nav.main a{display:block}
+    .search-box{margin-left:0;width:100%}
+    .search-box input{flex:1;min-width:0}
+    .foot-grid{grid-template-columns:1fr}
+    section{padding:2rem 0}
+    .btn{padding:.62rem 1.1rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <div class="logo"><span class="dot" aria-hidden="true"></span>我cs你个小s货</div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">☰</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#brand" class="active">品牌故事</a></li>
+        <li><a href="#products">互动小物</a></li>
+        <li><a href="#guide">玩法指南</a></li>
+        <li><a href="#review">玩家测评</a></li>
+        <li><a href="#custom">创意定制</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="pill-row">
+          <span class="pill">解压玩具</span>
+          <span class="pill">桌面摆件</span>
+          <span class="pill">互动礼盒</span>
+          <span class="pill">可定制</span>
+        </div>
+        <h1 id="heroTitle">我cs你个小s货 · <span>把日常小情绪做成拿得出手的趣味小物</span></h1>
+        <p class="lead">我们用一句话、一枚小机关、一块温润的实木，把“想逗你笑一下”的心意做成能握在手里的东西。从通勤包挂到书桌摆件，从同事间的破冰礼到情侣间的小暗号，让互动发生在每一次拿起和放下的瞬间。</p>
+        <div class="pill-row" style="margin-bottom:0">
+          <a class="btn btn-primary" href="#products">看看本周小物</a>
+          <a class="btn btn-ghost" href="#custom">定制我的专属款</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" alt="我cs你个小s货品牌的桌面互动小物与解压玩具摆放在木质桌面上" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section id="brand" aria-labelledby="brandTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">品牌故事</span>
+        <h2 id="brandTitle">从一句玩笑开始，做一门认真对待情绪的小生意</h2>
+        <p>“我cs你个小s货”最初只是设计工位上的一句口头禅，后来变成了团队给每件小物起的编号前缀。我们相信，幽默不是轻浮，而是一种让人放松下来的礼貌。于是这个名字被保留下来，成为品牌对“轻松相处”的承诺。</p>
+      </div>
+
+      <div class="grid cols-3">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=900&q=80" alt="设计师在灯下打磨我cs你个小s货木质解压小物的手工场景" loading="lazy">
+          <div class="card-body">
+            <span class="tag">原创设计</span>
+            <h3>每一件都有出处</h3>
+            <p>所有款式都从具体的生活场景出发：地铁上被挤到没脾气、开会前需要清空大脑、收到快递时的那点小雀跃。我们把情绪翻译成可触碰的结构。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=80" alt="我cs你个小s货互动礼盒的包装细节与配件平铺展示" loading="lazy">
+          <div class="card-body">
+            <span class="tag">材质克制</span>
+            <h3>手感优先于噱头</h3>
+            <p>榉木、食品级硅胶、再生纸质包装，是我们最常用的三种材料。倒角、配重、开合阻尼都经过多轮手测，只为让“捏一下”的反馈刚刚好。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=900&q=80" alt="玩家在办公桌上使用我cs你个小s货桌面摆件进行互动的小场景" loading="lazy">
+          <div class="card-body">
+            <span class="tag">玩家社区</span>
+            <h3>玩法由用户续写</h3>
+            <p>我们保留了一半的设计空白，允许玩家贴纸、换轴、加挂绳。每卖出二十件，就会收到一条新的玩法投稿，其中不少已经进入下一季的产品线。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" aria-labelledby="productsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">互动小物</span>
+        <h2 id="productsTitle">本周在架：把“我cs你个小s货”的默契做成能带走的形状</h2>
+        <p>按使用场景分类，方便你快速找到合适的那一件。点击标签筛选，或直接输入关键词搜索；每一款都标注了适用场景与推荐人群。</p>
+      </div>
+
+      <div class="toolbar" role="group" aria-label="小物筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="desk">桌面摆件</button>
+        <button class="chip" data-filter="relax">解压互动</button>
+        <button class="chip" data-filter="gift">礼盒套装</button>
+        <button class="chip" data-filter="travel">随身小挂</button>
+        <div class="search-box">
+          <label for="searchInput" class="skip">搜索小物</label>
+          <input id="searchInput" type="search" placeholder="搜索：解压 / 礼盒 / 挂件" autocomplete="off">
+          <button class="btn btn-primary" id="searchBtn" type="button">筛选</button>
+        </div>
+      </div>
+
+      <div class="grid cols-3" id="productGrid">
+        <article class="card" data-cat="desk" data-keywords="桌面摆件 沉默小方块 榉木 办公">
+          <img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=900&q=80" alt="我cs你个小s货榉木沉默小方块桌面摆件，放在显示器旁的实拍" loading="lazy">
+          <div class="card-body">
+            <span class="tag">桌面摆件</span>
+            <h3>沉默小方块 · 榉木款</h3>
+            <p>转到“请勿打扰”面就安静，转到另一面会轻轻弹起一枚小旗。适合工位上的无声表态。尺寸 58mm，随手可以放进外套口袋。</p>
+            <div class="meta-row">
+              <span class="price">¥129</span>
+              <button class="like-btn" type="button" data-count="268">♡ <span>268</span></button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="relax" data-keywords="解压互动 阻尼旋钮 硅胶 手指 专注">
+          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=80" alt="我cs你个小s货阻尼旋钮解压玩具握在手中的近景细节" loading="lazy">
+          <div class="card-body">
+            <span class="tag">解压互动</span>
+            <h3>阻尼旋钮 · 六档手感</h3>
+            <p>六个档位对应六种反馈力度，转起来有细密的齿感。开会前转两圈，把注意力从焦虑里收回来。硅胶包边，长时间使用不磨手。</p>
+            <div class="meta-row">
+              <span class="price">¥89</span>
+              <button class="like-btn" type="button" data-count="412">♡ <span>412</span></button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="gift" data-keywords="礼盒套装 破冰 同事 团建 抽签">
+          <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=900&q=80" alt="我cs你个小s货破冰礼盒套装，内含抽签筒与三件互动小物" loading="lazy">
+          <div class="card-body">
+            <span class="tag">礼盒套装</span>
+            <h3>破冰礼盒 · 抽签筒</h3>
+            <p>一个竹制抽签筒配三件小物，签文是团队自拟的轻量话题卡。适合新同事入职、团建暖场，也适合朋友聚会前打破沉默。</p>
+            <div class="meta-row">
+              <span class="price">¥239</span>
+              <button class="like-btn" type="button" data-count="196">♡ <span>196</span></button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="travel" data-keywords="随身小挂 包挂 磁吸 通勤 挂件">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80" alt="我cs你个小s货磁吸包挂小配件挂在通勤背包侧面的使用场景" loading="lazy">
+          <div class="card-body">
+            <span class="tag">随身小挂</span>
+            <h3>磁吸包挂 · 双面暗号</h3>
+            <p>两面不同图案，靠磁吸翻面。挂在背包、钥匙或耳机盒上，遇到同款就翻一面对上暗号。重量仅 18g，几乎感觉不到存在。</p>
+            <div class="meta-row">
+              <span class="price">¥59</span>
+              <button class="like-btn" type="button" data-count="521">♡ <span>521</span></button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="desk" data-keywords="桌面摆件 情绪指示灯 夜灯 氛围">
+          <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=900&q=80" alt="我cs你个小s货情绪指示灯桌面夜灯在夜间桌面点亮的氛围照片" loading="lazy">
+          <div class="card-body">
+            <span class="tag">桌面摆件</span>
+            <h3>情绪指示灯 · 三色</h3>
+            <p>轻拍顶部切换暖白、琥珀、冷蓝三档。适合加班时给自己一点氛围，也是一个不说话的“正在忙”提示。USB-C 供电，续航约 18 小时。</p>
+            <div class="meta-row">
+              <span class="price">¥169</span>
+              <button class="like-btn" type="button" data-count="143">♡ <span>143</span></button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="relax" data-keywords="解压互动 指尖轨道 滚珠 专注 儿童">
+          <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=80" alt="我cs你个小s货指尖轨道滚珠解压玩具的轨道与滚珠特写" loading="lazy">
+          <div class="card-body">
+            <span class="tag">解压互动</span>
+            <h3>指尖轨道 · 滚珠款</h3>
+            <p>一条闭合轨道与一颗钢珠，靠手腕细微角度让滚珠跑完全程。不吵、不弹、不掉屑，适合图书馆与开放式办公室。</p>
+            <div class="meta-row">
+              <span class="price">¥79</span>
+              <button class="like-btn" type="button" data-count="337">♡ <span>337</span></button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="gift" data-keywords="礼盒套装 情侣 双人 互动卡">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80" alt="我cs你个小s货双人互动礼盒打开后的卡片与小物组合" loading="lazy">
+          <div class="card-body">
+            <span class="tag">礼盒套装</span>
+            <h3>双人暗号盒</h3>
+            <p>内含两枚同纹样挂件与一本空白暗号册，可以自己写下只属于两个人的句子。礼盒本身可折成收纳抽屉，不浪费。</p>
+            <div class="meta-row">
+              <span class="price">¥199</span>
+              <button class="like-btn" type="button" data-count="289">♡ <span>289</span></button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="travel" data-keywords="随身小挂 钥匙 硅胶 挂饰">
+          <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=80" alt="我cs你个小s货硅胶钥匙挂饰挂在钥匙串上的日常场景" loading="lazy">
+          <div class="card-body">
+            <span class="tag">随身小挂</span>
+            <h3>软硅胶钥匙挂</h3>
+            <p>手感软糯、边缘圆润，捏起来像一颗小面包。附带可替换字母扣，可以拼出自己的缩写。防水耐脏，洗一洗就干净。</p>
+            <div class="meta-row">
+              <span class="price">¥39</span>
+              <button class="like-btn" type="button" data-count="468">♡ <span>468</span></button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="emptyHint" hidden>没有找到匹配的小物，换个关键词试试，比如“礼盒”或“解压”。</p>
+    </div>
+  </section>
+
+  <section id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="split">
+        <div class="txt">
+          <span class="kicker">玩法指南</span>
+          <h2 id="guideTitle">一件小物，三种打开方式</h2>
+          <p>我们不喜欢把玩法写死。以“我cs你个小s货”的阻尼旋钮为例，它可以是专注工具，也可以是社交道具。下面三种方式来自玩家投稿，已由我们整理验证。</p>
+          <ul class="check">
+            <li><strong>专注模式：</strong>单手握持，拇指匀速转动，配合 4-4-6 呼吸节奏，帮助大脑从多线程切换回单线程。</li>
+            <li><strong>暗号模式：</strong>与同事约定一个档位代表“稍后聊”，放在桌面朝向对方即可，避免打断与尴尬。</li>
+            <li><strong>交换模式：</strong>在玩家社区发布你的自定义手感参数，与其他玩家交换配置，附赠贴纸一套。</li>
+          </ul>
+        </div>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1487014679447-9f8336841d58?auto=format&fit=crop&w=1100&q=80" alt="我cs你个小s货玩家在书桌前使用小物并记录手感参数的过程" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="steps" aria-labelledby="stepsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">选购流程</span>
+        <h2 id="stepsTitle">从挑款到收货，我们把每一步都说清楚</h2>
+        <p>不用来回问客服，四个步骤即可完成从“想买一件有趣的”到“收到能玩很久的”的过渡。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>确定场景</h3>
+          <p>先问自己这枚小物放在哪：工位、背包、家里茶几，还是作为礼物送出去。场景决定尺寸与手感偏好。</p>
+        </div>
+        <div class="step">
+          <h3>选择手感</h3>
+          <p>页面标注了回弹、阻尼、滚珠三类手感。喜欢安静的选滚珠，喜欢反馈明确的选阻尼旋钮。</p>
+        </div>
+        <div class="step">
+          <h3>确认细节</h3>
+          <p>定制款支持刻字与贴纸组合，下单时填写内容，我们会在制作前发预览图确认一次。</p>
+        </div>
+        <div class="step">
+          <h3>收货与售后</h3>
+          <p>全国包邮，七天内可无理由退换；结构类问题支持两年内免费维修，寄回运费由我们承担。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="review" aria-labelledby="reviewTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">玩家测评</span>
+        <h2 id="reviewTitle">来自玩家社区的真实反馈</h2>
+        <p>以下评论整理自社区投稿，包含办公、通勤与学生三种典型使用场景。</p>
+      </div>
+      <div class="grid cols-3">
+        <article class="review">
+          <div class="stars" aria-label="评分 5 星">★★★★★</div>
+          <p>“沉默小方块放在显示器旁边，同事看到就知道我在赶稿。翻到另一面弹起小旗的时候，办公室会笑一下，气氛挺轻松的。”</p>
+          <div class="who">— 阿澈，产品经理</div>
+        </article>
+        <article class="review">
+          <div class="stars" aria-label="评分 5 星">★★★★★</div>
+          <p>“阻尼旋钮我几乎天天带身上。坐地铁的时候转一转，比刷手机更能让人安静下来。六档里我最常用第四档，齿感很舒服。”</p>
+          <div class="who">— 小林，设计师</div>
+        </article>
+        <article class="review">
+          <div class="stars" aria-label="评分 4 星">★★★★☆</div>
+          <p>“破冰礼盒拿去团建很合适，抽签筒里的问题不尬，新同事一下就聊开了。礼盒包装也结实，可以直接当收纳盒用。”</p>
+          <div class="who">— 周周，HR</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="custom" aria-labelledby="customTitle">
+    <div class="wrap">
+      <div class="cta-band">
+        <span class="kicker" style="background:rgba(255,255,255,.16);color:#fff">创意定制</span>
+        <h2 id="customTitle">把我cs你个小s货做成只属于你的那一件</h2>
+        <p>支持团队批量定制、纪念日刻字、企业联名贴纸与配色方案。告诉我们使用场景与预算，48 小时内给出方案与打样时间表。现在提交需求，可优先排入本季生产批次。</p>
+        <div class="pill-row" style="margin:0">
+          <button class="btn btn-primary" type="button" id="openCustom">提交定制需求</button>
+          <button class="btn btn-ghost" type="button" id="copyLink">复制本页链接</button>
+          <button class="btn btn-ghost" type="button" id="shareBtn">分享给朋友</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">常见问题</span>
+        <h2 id="faqTitle">关于材质、定制与售后，你可能想问的</h2>
+        <p>点击问题展开答案。仍有疑问可在页面底部联系我们，工作日两小时内回复。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>“我cs你个小s货”这个名称会印在产品上吗？</summary>
+          <p>默认以丝印方式小面积出现在底部或背面，不影响正面观感。定制款可以选择替换为团队标识或个人缩写。</p>
+        </details>
+        <details>
+          <summary>解压玩具用了会不会掉色或掉屑？</summary>
+          <p>硅胶件通过食品级材质检测，木质件使用水性木蜡油。正常使用不会掉色掉屑；若意外刮花，可用细砂纸轻磨后补涂随箱木蜡油。</p>
+        </details>
+        <details>
+          <summary>可以批量定制并印企业 logo 吗？</summary>
+          <p>可以。单款 50 件起订，支持单色丝印或激光雕刻；300 件以上可做专属配色。打样周期约 5 个工作日，正式生产约 12 个工作日。</p>
+        </details>
+        <details>
+          <summary>收到后不喜欢可以退吗？</summary>
+          <p>支持七天无理由退换，定制刻字款除外。结构损坏或使用故障在两年内免费维修，来回运费由我们承担。</p>
+        </details>
+        <details>
+          <summary>如何加入玩家社区并投稿玩法？</summary>
+          <p>页面底部留有社区入口。投稿被收录后，我们会寄出下一季的新品一件，并在产品说明页署上你的昵称。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>我cs你个小s货</h3>
+        <p style="font-size:.9rem;color:#9fb1c0;margin:0">趣味互动小物品牌，专注解压玩具、桌面摆件与互动礼盒的原创设计。让有趣的相处方式，落到日常可握的手感里。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#brand">品牌故事</a></li>
+          <li><a href="#products">互动小物</a></li>
+          <li><a href="#guide">玩法指南</a></li>
+          <li><a href="#custom">创意定制</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系与关注</h3>
+        <ul>
+          <li>客服邮箱：hello@csxiaoshuo.example</li>
+          <li>工作时间：周一至周五 09:30–18:30</li>
+          <li><a href="#faq">常见问题</a> · <a href="#review">玩家测评</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>© 2026 我cs你个小s货 · 趣味互动小物品牌</span>
+      <span>桌面摆件 · 解压玩具 · 互动礼盒 · 玩家社区</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" type="button" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">提交定制需求</h3>
+    <p>请留下你的使用场景、数量与期望配色，我们会在 48 小时内回复方案。你也可以选择下方按钮快速复制联系邮箱。</p>
+    <div class="pill-row" style="margin-top:1rem">
+      <button class="btn btn-primary" type="button" id="modalCopy">复制联系邮箱</button>
+      <button class="btn btn-ghost" style="border-color:var(--line);color:var(--brand)" type="button" id="modalClose2">稍后再看</button>
+    </div>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" type="button" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Brand",
+  "name":"我cs你个小s货",
+  "description":"趣味互动小物品牌，提供解压玩具、桌面摆件、互动礼盒与创意定制，服务办公与通勤场景。",
+  "url":"https://csxiaoshuo.example",
+  "logo":"https://csxiaoshuo.example/logo.png",
+  "sameAs":["https://csxiaoshuo.example/community"],
+  "dateModified":"2026-12-03"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"我cs你个小s货",
+  "url":"https://csxiaoshuo.example",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://csxiaoshuo.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'✕':'☰';
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(window.innerWidth<=768){
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent='☰';
+      }
+    });
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* 筛选与搜索 */
+  var grid=document.getElementById('productGrid');
+  var cards=Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var emptyHint=document.getElementById('emptyHint');
+  var searchInput=document.getElementById('searchInput');
+  var searchBtn=document.getElementById('searchBtn');
+  var currentFilter='all';
+  function applyFilter(){
+    var q=searchInput.value.trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var cat=card.getAttribute('data-cat');
+      var kw=(card.getAttribute('data-keywords')||'')+' '+card.textContent.toLowerCase();
+      var matchCat=(currentFilter==='all'||cat===currentFilter);
+      var matchQ=(!q||kw.toLowerCase().indexOf(q)>-1);
+      var show=matchCat&&matchQ;
+      card.style.display=show?'':'none';
+      if(show)visible++;
+    });
+    emptyHint.hidden=visible>0;
+  }
+  document.querySelectorAll('.chip').forEach(function(chip){
+    chip.addEventListener('click',function(){
+      document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      currentFilter=chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchBtn.addEventListener('click',function(){
+    applyFilter();
+    if(cards.every(function(c){return c.style.display==='none';})){
+      showToast('未找到匹配小物，试试“礼盒”或“解压”');
+    }else{
+      showToast('已按关键词筛选');
+    }
+  });
+  searchInput.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();searchBtn.click();}
+  });
+  searchInput.addEventListener('input',applyFilter);
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var span=btn.querySelector('span');
+      var base=parseInt(btn.getAttribute('data-count'),10)||0;
+      if(btn.classList.contains('on')){
+        btn.classList.remove('on');
+        span.textContent=base;
+        btn.firstChild.nodeValue='♡ ';
+      }else{
+        btn.classList.add('on');
+        span.textContent=base+1;
+        btn.firstChild.nodeValue='♥ ';
+      }
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var on=btn.classList.toggle('on');
+      btn.textContent=on?'★ 已收藏':'☆ 收藏';
+      showToast(on?'已加入收藏夹':'已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  var copyLink=document.getElementById('copyLink');
+  copyLink.addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('链接已复制，快去分享吧');});
+    }else{
+      var ta=document.createElement('textarea');
+      ta.value=url;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');showToast('链接已复制，快去分享吧');}catch(e){showToast('复制失败，请手动复制地址栏');}
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 分享 */
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    var data={title:'我cs你个小s货 · 趣味互动小物',text:'来看看这些有趣的小物，适合工位和通勤包。',url:location.href};
+    if(navigator.share){
+      navigator.share(data).catch(function(){});
+    }else{
+      showToast('可复制链接后分享给朋友');
+    }
+  });
+
+  /* 弹窗 */
+  var modal=document.getElementById('modal');
+  var openCustom=document.getElementById('openCustom');
+  function openModal(){modal.classList.add('show');}
+  function closeModal(){modal.classList.remove('show');}
+  openCustom.addEventListener('click',openModal);
+  document.getElementById('modalClose').addEventListener('click',closeModal);
+  document.getElementById('modalClose2').addEventListener('click',closeModal);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+  document.getElementById('modalCopy').addEventListener('click',function(){
+    var mail='hello@csxiaoshuo.example';
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(mail).then(function(){showToast('邮箱已复制');});
+    }else{
+      showToast('联系邮箱：'+mail);
+    }
+  });
+
+  /* 回到顶部 + 导航高亮 */
+  var backTop=document.getElementById('backTop');
+  var navLinks=Array.prototype.slice.call(document.querySelectorAll('nav.main a'));
+  var sections=navLinks.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function onScroll(){
+    if(window.scrollY>420){backTop.classList.add('show');}else{backTop.classList.remove('show');}
+    var idx=0;
+    sections.forEach(function(sec,i){
+      if(sec&&sec.getBoundingClientRect().top<=140)idx=i;
+    });
+    navLinks.forEach(function(a,i){
+      a.classList.toggle('active',i===idx);
+    });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+  backTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+</body>
+</html>
